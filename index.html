@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="description" content="Domino's Operations & Service Assessment for International Stores — digital assessment tool">
+  <title>Operations & Service Assessment — Domino's International</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="print.css" media="print">
+
+  <!-- jsPDF lazy-loaded on demand from app.js when user clicks Generate PDF -->
+
+</head>
+
+<body>
+  <!-- ═══════════════════════════════════════════════
+       APP SHELL (hidden until init)
+  ═══════════════════════════════════════════════ -->
+  <div id="app-shell" style="display:none;">
+
+    <!-- ── HEADER ──────────────────────────────────── -->
+    <header class="app-header" role="banner">
+      <div class="header-brand">
+        <div class="header-logo" aria-hidden="true">D</div>
+        <div class="header-title">
+          Operations &amp; Service Assessment
+          <small>For International Stores</small>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="save-indicator saved" id="save-indicator" aria-live="polite">Saved ✓</span>
+        <button class="btn-new-assessment" onclick="promptNewAssessment()" aria-label="Start new assessment">
+          + New Assessment
+        </button>
+      </div>
+    </header>
+
+    <!-- ── MOBILE SECTION NAV ───────────────────────── -->
+    <div class="mobile-section-nav" role="navigation" aria-label="Section navigation">
+      <select class="mobile-section-select" id="mobile-section-select"
+        onchange="navigateTo(this.value)" aria-label="Navigate to section">
+        <option value="storeInfo">🏪 Store Information</option>
+        <option value="product">🍕 Product</option>
+        <option value="imageCleanliness">✨ Image &amp; Cleanliness</option>
+        <option value="foodSafety">🛡️ Food Safety</option>
+        <option value="brandSafety">🔒 Brand Safety</option>
+        <option value="equipmentCondition">🔧 Equipment &amp; Store Condition</option>
+        <option value="service">🚗 Service</option>
+        <option value="criticalElements">⚠️ Critical Elements</option>
+        <option value="review">📋 Review &amp; Score</option>
+      </select>
+    </div>
+
+    <!-- ── BODY ────────────────────────────────────── -->
+    <div class="app-body">
+
+      <!-- LEFT SIDEBAR -->
+      <nav class="sidebar" role="navigation" aria-label="Assessment sections">
+        <div class="sidebar-inner">
+          <div class="nav-section-header">Assessment Sections</div>
+          <div id="sidebar-nav"></div>
+        </div>
+      </nav>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content" id="section-content" role="main" aria-label="Assessment form">
+        <!-- Rendered by app.js -->
+      </main>
+
+      <!-- RIGHT SCORE PANEL -->
+      <aside class="score-panel" role="complementary" aria-label="Live score summary">
+        <div class="score-panel-header">Assessment Summary</div>
+        <div class="score-panel-body" id="score-panel-body">
+          <!-- Rendered by app.js -->
+        </div>
+        <div class="progress-section">
+          <div class="progress-label">
+            <span>Overall Progress</span>
+            <span id="score-progress-pct">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="score-progress-fill" style="width:0%"></div>
+          </div>
+        </div>
+      </aside>
+
+    </div><!-- /.app-body -->
+
+    <!-- ── MOBILE BOTTOM SCORE BAR ──────────────────── -->
+    <div class="mobile-score-bar" role="status" aria-label="Score summary">
+      <div class="mobile-score-bar-main">
+        <div>
+          <div style="font-size:.65rem;opacity:.7;text-transform:uppercase;letter-spacing:.05em;">Total Score</div>
+          <div class="mobile-score-val" id="mobile-score-val">0 / 150</div>
+        </div>
+        <div>
+          <div class="mobile-score-stars" id="mobile-score-stars">0 STAR ☆☆☆☆☆</div>
+        </div>
+        <button class="mobile-toggle-btn" id="mobile-score-toggle" aria-label="Toggle score details">▲ Details</button>
+      </div>
+      <div class="mobile-score-details" id="mobile-score-details"></div>
+    </div>
+
+  </div><!-- /#app-shell -->
+
+  <!-- ═══════════════════════════════════════════════
+       PRINT-ONLY ELEMENTS
+  ═══════════════════════════════════════════════ -->
+  <div class="print-header" style="display:none;">
+    <div class="print-header-left">
+      <div class="for-intl">For International Stores</div>
+      <div class="main-title">OPERATIONS AND SERVICE ASSESSMENT</div>
+      <div class="subtitle">
+        This form is not intended to replace current Domino's Pizza standards. All current standards and operating
+        policies, whether or not on this form, are to be followed in accordance with Domino's Pizza standards.
+      </div>
+    </div>
+  </div>
+
+  <div class="print-footer" style="display:none;">
+    Operations &amp; Service Assessment for International Stores &nbsp;|&nbsp; Issued September 2024 &nbsp;©2024&nbsp; Domino's IP Holder LLC
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SCRIPTS — order matters
+  ═══════════════════════════════════════════════ -->
+  <script src="config.js"></script>
+  <script src="scoring.js"></script>
+  <script src="pdf-gen.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
